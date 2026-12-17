@@ -1,6 +1,6 @@
 import { CLASS_ZHIHU_COMMENT_DIALOG } from '../../misc';
 import { domById, fnAppendStyle, fnReturnStr, myStorage } from '../../tools';
-import { EThemeDark, EThemeLight, isDark, THEME_CONFIG_DARK, THEME_CONFIG_LIGHT } from '../background';
+import { EPageThemeDark, EPageThemeLight, getPageThemeBackground } from '../theme/page';
 import { ELinkShopping, EZoomImageHeight, EZoomImageType, EZoomListVideoType } from '../select';
 import { VERSION_MIN_WIDTH } from './create-html';
 
@@ -43,8 +43,8 @@ export const mySize = {
       listTitleTagArticle,
       listTitleTagVideo,
       listTitleTagPin,
-      themeDark = EThemeDark.深色一,
-      themeLight = EThemeLight.默认,
+      pageThemeDark = EPageThemeDark.知乎原生,
+      pageThemeLight = EPageThemeLight.知乎默认,
       suspensionHomeTabPo,
       suspensionHomeTab,
       suspensionFindPo,
@@ -68,7 +68,7 @@ export const mySize = {
       styleImageEnabled = true,
       styleListVideoEnabled = true,
     } = config;
-    const dark = await isDark();
+    const pageThemeBg = await getPageThemeBackground(pageThemeDark, pageThemeLight);
 
     /** 格式化百分比宽度设置 */
     const formatVersionPercentSize = (name: string) => (!config[`${name}IsPercent`] ? `${config[name] || '1000'}px` : `${config[`${name}Percent`] || '70'}vw`);
@@ -158,9 +158,7 @@ export const mySize = {
         `{${suspensionHomeTabPo}position:fixed;z-index:100;display:flex;flex-direction:column;height:initial!important;}` +
         `.Topstory-container .TopstoryTabs>a{font-size:0 !important;border-radius:50%}` +
         `.Topstory-container .TopstoryTabs>a::after` +
-        `{font-size:16px !important;display:inline-block;padding:6px 8px;margin-bottom:4px;border:1px solid #999999;color:#999999;background: ${
-          dark ? THEME_CONFIG_DARK[themeDark].background : THEME_CONFIG_LIGHT[themeLight].background || 'transparent'
-        };}` +
+        `{font-size:16px !important;display:inline-block;padding:6px 8px;margin-bottom:4px;border:1px solid #999999;color:#999999;background: ${pageThemeBg};}` +
         `.Topstory-container .TopstoryTabs>a.TopstoryTabs-link {margin:0!important}` +
         `.Topstory-container .TopstoryTabs>a.TopstoryTabs-link.is-active::after{color:#0066ff!important;border-color:#0066ff!important;}` +
         `.Topstory [aria-controls='Topstory-recommend']::after{content:'推';}` +
@@ -176,9 +174,7 @@ export const mySize = {
       `.position-suspensionFind{${suspensionFindPo}}` +
       `.position-suspensionUser{${suspensionUserPo}}` +
       `.position-suspensionSearch{${suspensionSearchPo}}` +
-      `.position-suspensionFind .Tabs-link{border:1px solid #999999;color:#999999;background: ${
-        dark ? THEME_CONFIG_DARK[themeDark].background : THEME_CONFIG_LIGHT[themeLight].background || 'transparent'
-      };}` +
+      `.position-suspensionFind .Tabs-link{border:1px solid #999999;color:#999999;background: ${pageThemeBg};}` +
       `.position-suspensionFind .Tabs-link.is-active{color:#0066ff!important;border-color:#0066ff!important;}` +
       '.position-suspensionUser .css-1m60na {display: none;}.position-suspensionUser .css-1n0eufo{margin-right: 0;}';
 

@@ -8,7 +8,7 @@ const CLASS_RIGHT_ANCHOR_TARGET = 'target';
 /** 菜单初始化 */
 export const initMenu = (domMain: HTMLElement) => {
   const { hash } = location;
-  const arrayHash = [...domA('#CTZ_DIALOG_MENU>div', domMain)].map((i: HTMLElement) => i.dataset.href || '');
+  const arrayHash = [...domA('#CTZ_DIALOG_MENU>div[data-href]', domMain)].map((i: HTMLElement) => i.dataset.href || '');
   const chooseId = arrayHash.find((i) => i === hash || hash.replace(i, '') !== hash);
   fnChangeMenu(dom(`#CTZ_DIALOG_MENU>div[data-href="${chooseId || arrayHash[0]}"]`, domMain) as HTMLElement, domMain);
 };
@@ -43,7 +43,7 @@ const fnChangeMenu = (target: HTMLElement, domMain: HTMLElement) => {
   const chooseId = currentHref.replace(/#/, '');
   if (!chooseId) return;
   const showIds = getMenuContentIds(target);
-  domA('#CTZ_DIALOG_MENU>div', domMain).forEach((item) => item.classList.remove('target'));
+  domA('#CTZ_DIALOG_MENU>div[data-href]', domMain).forEach((item) => item.classList.remove('target'));
   domA('#CTZ_DIALOG_MAIN>div', domMain).forEach((item) => (item.style.display = showIds.includes(item.id) ? 'block' : 'none'));
   domA('.ctz-right-title-content>div', domMain).forEach((item) => (item.style.display = currentHref === item.dataset.id ? 'block' : 'none'));
   const nodeMain = dom('#CTZ_DIALOG_MAIN', domMain);
@@ -58,7 +58,7 @@ const fnChangeMenu = (target: HTMLElement, domMain: HTMLElement) => {
  */
 export const createHTMLRightTitle = (domMain: HTMLElement = document.body) => {
   const { hash } = location;
-  const arr = [...dom('#CTZ_DIALOG_MENU', domMain)!.childNodes].map((item) => {
+  const arr = [...domA('#CTZ_DIALOG_MENU>div[data-href]', domMain)].map((item) => {
     const itemDom = item as HTMLElement;
     return {
       name: itemDom.textContent,

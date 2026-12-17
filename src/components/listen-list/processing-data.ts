@@ -2,7 +2,7 @@ import { CLASS_LISTENED, CLASS_NOT_INTERESTED, CLASS_TO_QUESTION } from '../../m
 import { store } from '../../store';
 import { CTZ_HIDDEN_ITEM_CLASS, createButtonFontSize12, doFetchNotInterested, domP, fnHidden, myStorage } from '../../tools';
 import { IZhihuCardContent, IZhihuDataZop } from '../../types/zhihu';
-import { EThemeDark, EThemeLight, doHighlightOriginal } from '../background';
+import { doHighlightOriginal, EPageThemeDark, EPageThemeLight } from '../theme/page';
 import { createBlockedUserTagHTML, getAllBlockedUsers, IBlockedUser } from '../black-list';
 
 const CLASS_BLOCKED_CONTENT_REPLACEMENT = 'ctz-blocked-content-replacement';
@@ -36,8 +36,8 @@ export const processingData = async (nodes: NodeListOf<HTMLElement>) => {
     listOutPutNotInterested,
     highlightOriginal,
     backgroundHighlightOriginal,
-    themeDark = EThemeDark.深色一,
-    themeLight = EThemeLight.默认,
+    pageThemeDark = EPageThemeDark.知乎原生,
+    pageThemeLight = EPageThemeLight.知乎默认,
     removeMyOperateAtFollow,
     listOutputToQuestion,
     fetchInterceptStatus,
@@ -53,7 +53,7 @@ export const processingData = async (nodes: NodeListOf<HTMLElement>) => {
   const answerWordPatterns = createWordPatterns(blockWordsAnswer);
   const pfHistory = await myStorage.getHistory();
   const historyList = pfHistory.list;
-  const highlight = await doHighlightOriginal(backgroundHighlightOriginal, themeDark, themeLight);
+  const highlight = await doHighlightOriginal(backgroundHighlightOriginal, pageThemeDark, pageThemeLight);
   const codePrefix = Date.now();
 
   for (let i = 0, len = nodes.length; i < len; i++) {
@@ -155,8 +155,8 @@ export const processingData = async (nodes: NodeListOf<HTMLElement>) => {
         const textFeed = domFeedSource.textContent || '';
         const domUserLink = nodeItem.querySelector('.FeedSource-firstline .UserLink-link') as HTMLElement;
         const userName = domUserLink ? domUserLink.innerText : '';
-        // 高亮原创
-        if (textFeed.includes('发布了想法') || (dataZop && dataZop.authorName === userName)) {
+        // 高亮原创：想法（PinItem）不参与，避免隐藏顶部写想法区后首条想法出现整块背景+边框
+        if (!isTip && (textFeed.includes('发布了想法') || (dataZop && dataZop.authorName === userName))) {
           const nodeActions = nodeItem.querySelector('.ContentItem-actions') as HTMLElement;
           nodeItem.style.cssText = highlightOriginal ? `${highlight}border: 1px solid #aaa;` : '';
           nodeActions && (nodeActions.style.cssText = highlightOriginal ? highlight : '');

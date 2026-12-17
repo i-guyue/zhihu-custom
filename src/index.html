@@ -24,19 +24,24 @@
     <div id="CTZ_DIALOG_LEFT">
       <div id="CTZ_DIALOG_MENU">
         <!--
-          主菜单 7 项（按用户目标归类）。
+          主菜单按作用范围分两组：修改知乎页面 / 脚本面板。
           data-href 指向本组的主容器 id；data-also 列出本组要一起显示的附属容器 id（逗号分隔）。
+          data-scope 供左侧菜单样式区分：page = 修改知乎页面，panel = 脚本面板。
           分组：外观样式=所有视觉样式（含颜色/视频显示）；显示修改=纯显示类开关（原通用里的显示修改）；
                 内容过滤=屏蔽内容+黑名单；悬浮增强=悬浮模块+高性能；数据记录=缓存+历史；
-                脚本设置=脚本自身功能；界面清理=隐藏模块。
+                脚本设置=脚本自身功能；面板主题=仅改脚本设置面板；界面清理=隐藏模块。
         -->
-        <div data-href="#CTZ_VERSION">外观样式</div>
-        <div data-href="#CTZ_SHOW">显示修改</div>
-        <div data-href="#CTZ_HIDDEN">界面清理</div>
-        <div data-href="#CTZ_FILTER" data-also="#CTZ_BLACKLIST" data-commit="更改后请重新刷新页面；黑名单需开启接口拦截">内容过滤</div>
-        <div data-href="#CTZ_POSITION" data-also="#CTZ_HIGH_PERFORMANCE">悬浮增强</div>
-        <div data-href="#CTZ_HISTORY_LIST" data-also="#CTZ_HISTORY_VIEW" data-commit="最多缓存500条">数据记录</div>
-        <div data-href="#CTZ_DEFAULT" data-also="#CTZ_BASIS" data-commit="修改器自带功能, 不需要额外开启">脚本设置</div>
+        <div class="ctz-menu-group">修改知乎页面</div>
+        <div data-href="#CTZ_VERSION" data-scope="page">外观样式</div>
+        <div data-href="#CTZ_SHOW" data-scope="page">显示修改</div>
+        <div data-href="#CTZ_HIDDEN" data-scope="page">界面清理</div>
+        <div data-href="#CTZ_FILTER" data-also="#CTZ_BLACKLIST" data-commit="更改后请重新刷新页面；黑名单需开启接口拦截" data-scope="page">内容过滤</div>
+        <div data-href="#CTZ_POSITION" data-also="#CTZ_HIGH_PERFORMANCE" data-scope="page">悬浮增强</div>
+        <div data-href="#CTZ_HISTORY_LIST" data-also="#CTZ_HISTORY_VIEW" data-commit="最多缓存500条" data-scope="page">数据记录</div>
+        <div class="ctz-menu-group">脚本面板</div>
+        <div data-href="#CTZ_PANEL_THEME" data-scope="panel">面板主题</div>
+        <div data-href="#CTZ_DEFAULT" data-also="#CTZ_BASIS" data-commit="修改器自带功能, 不需要额外开启" data-scope="panel">脚本设置</div>
+        <div data-href="#CTZ_DIAGNOSE" data-commit="知乎改版后排查功能失效用" data-scope="panel">诊断工具</div>
       </div>
       <!-- 版本号固定在左侧菜单底部 -->
       <div class="ctz-version" style="font-size: 12px"></div>
@@ -592,6 +597,12 @@
           </div>
         </div>
 
+        <!-- 面板主题：深浅跟随知乎当前主题，这里只设置浅/深模式下的面板配色 -->
+        <div id="CTZ_PANEL_THEME" style="display: none">
+          <div class="ctz-title">面板主题<span>自动跟随知乎当前主题，也可固定浅色/深色；下面分别设置浅色/深色模式下的面板配色</span></div>
+          <div id="CTZ_PANEL_THEME_SETTING" class="ctz-set-background ctz-form-box"></div>
+        </div>
+
         <!-- 默认功能 -->
         <div id="CTZ_DEFAULT" style="display: none">
           <div id="CTZ_DEFAULT_SELF" class="ctz-form-box"></div>
@@ -604,6 +615,18 @@
               <a href="https://www.zhihu.com/settings/preference" target="_blank">前往开启快捷键功能</a>
             </div>
           </div>
+        </div>
+
+        <!-- 诊断工具：知乎改版后扫描关键选择器命中情况，辅助排查功能失效 -->
+        <div id="CTZ_DIAGNOSE" style="display: none">
+          <div class="ctz-title">选择器诊断<span>扫描关键功能依赖的页面元素，命中数为 0 的组合可能已因知乎改版失效</span></div>
+          <div class="ctz-form-box">
+            <div class="ctz-form-box-item">
+              <div>点击开始扫描；需先打开对应页面（评论区需展开）后再扫描，结果可复制给开发者</div>
+              <div><button class="ctz-button" name="runDiagnose">开始诊断</button></div>
+            </div>
+          </div>
+          <div id="CTZ_DIAGNOSE_RESULT" class="ctz-check-box"></div>
         </div>
       </div>
     </div>

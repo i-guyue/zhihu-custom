@@ -2,5 +2,8 @@ export * from './background';
 export * from './create-html';
 export * from './dark';
 export * from './highlight';
+export * from './page-themes';
+export * from './page-tokens';
+export * from './theme-color';
+export * from './zhihu-theme';
 export * from './types';
-

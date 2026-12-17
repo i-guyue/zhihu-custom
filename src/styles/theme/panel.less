@@ -1,0 +1,444 @@
+@import './tokens.less';
+
+/* 面板主题设置：模式卡片 + 浅/深色面板配色圆点（仅脚本设置面板） */
+#CTZ_PANEL_THEME_RADIO {
+  gap: 12px;
+}
+
+#CTZ_PANEL_THEME_LIGHT,
+#CTZ_PANEL_THEME_DARK {
+  gap: 10px;
+  padding: 4px 4px 8px 0;
+
+  .ctz-background-item {
+    position: relative;
+    @r: 18px;
+
+    input {
+      position: absolute;
+      visibility: hidden;
+
+      &:checked + div + div,
+      &:checked + div + div + div {
+        opacity: 1;
+      }
+    }
+
+    &-div {
+      height: @r;
+      width: @r;
+      border-radius: 50%;
+      margin: 0;
+    }
+
+    &-border {
+      height: calc(@r - 8px);
+      width: calc(@r - 8px);
+      border-radius: 50%;
+      position: absolute;
+      top: 0;
+      left: 0;
+      background: #fff;
+      opacity: 0;
+    }
+
+    &-name {
+      font-size: 12px;
+      text-align: center;
+      padding-top: 8px;
+      color: #777776;
+      opacity: 0;
+      position: absolute;
+      word-break: keep-all;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+  }
+}
+
+/* 面板浅色文字：显式深色，避免面板浅色 + 知乎页面深色时继承到白色文字 */
+[theme-light] #CTZ_DIALOG,
+[theme-light] #CTZ_EXTRA_OUTPUT_DIALOG {
+  color: #272726;
+
+  input[type='text'],
+  input[type='number'],
+  textarea {
+    color: #272726;
+  }
+}
+
+.BackgroundLight(@primary, @primary01, @background, @background2) {
+  /* 面板浅色主题表面：各色板真正改变面板底色，而不只是强调色 */
+  #CTZ_DIALOG,
+  #CTZ_DIALOG_LEFT,
+  #CTZ_EXTRA_OUTPUT_DIALOG {
+    background: @background;
+  }
+
+  #CTZ_DIALOG_RIGHT,
+  #CTZ_DIALOG_RIGHT_ANCHOR {
+    background: @background2;
+  }
+
+  .ctz-form-box {
+    background: @background2;
+    border-color: darken(@background2, 12%);
+  }
+
+  .ctz-form-box .ctz-form-box-item::after {
+    background: darken(@background2, 8%);
+  }
+
+  .ctz-option-box {
+    background: @background2;
+    border-color: darken(@background2, 12%);
+  }
+
+  .ctz-black-item,
+  .ctz-blocked-users-tag {
+    background: lighten(@background2, 4%);
+  }
+
+  #CTZ_DIALOG_MENU > div.target,
+  .ctz-switch:checked {
+    background: @primary;
+  }
+
+  #CTZ_DEFAULT_SELF a,
+  .ctz-zhihu-key a,
+  #CTZ_HISTORY_LIST a:hover,
+  #CTZ_HISTORY_VIEW a:hover,
+  .ctz-black-item a:hover,
+  #CTZ_DIALOG_RIGHT_ANCHOR .ctz-right-anchor-item:hover,
+  #CTZ_DIALOG_RIGHT_ANCHOR .ctz-right-anchor-item.target,
+  .ctz-black-item-action:hover,
+  [data-type='chooseBlockedUserTags'] .ctz-choose-blocked-user-tags > span:hover {
+    color: @primary !important;
+  }
+
+  #CTZ_DIALOG_RIGHT_ANCHOR .ctz-right-anchor-item.target {
+    background: @primary01;
+  }
+
+  #CTZ_DIALOG_RIGHT_ANCHOR .ctz-right-anchor-item.target::after {
+    background: @primary;
+  }
+
+  #CTZ_DIALOG_RIGHT_ANCHOR .ctz-right-anchor-item:focus-visible {
+    outline-color: @primary;
+  }
+
+  #CTZ_TITLE_ICO label input:checked + img,
+  #CTZ_PAGE_THEME_MODE .ctz-background-item input:checked + div + div {
+    border-color: @primary;
+  }
+
+  .ctz-in-blocked-user-tag,
+  [data-type='chooseBlockedUserTags'] .ctz-choose-blocked-user-tags > span[data-choose='true'] {
+    border-color: @primary;
+    color: @primary;
+    background: @primary01;
+  }
+}
+
+// 主题颜色配置：强调色 + 对应色板的 background / background2
+[theme-light='1'] {
+  .BackgroundLight(@red1, @red01, #ffd6d4, #f8ebeb);
+}
+[theme-light='2'] {
+  .BackgroundLight(@yellow1, @yellow01, #faf9de, #fdfdf2);
+}
+[theme-light='3'] {
+  .BackgroundLight(@green1, @green01, #cce8cf, #e5f1e7);
+}
+[theme-light='4'] {
+  .BackgroundLight(@gray1, @gray01, #eaeaef, #f3f3f5);
+}
+[theme-light='5'] {
+  .BackgroundLight(@purple1, @purple01, #e9ebfe, #f2f3fb);
+}
+[theme-light='6'] {
+  .BackgroundLight(@origin1, @origin01, #FFD39B, #ffe4c4);
+}
+[theme-light='7'] {
+  .BackgroundLight(@origin1, @origin01, #ffe4c4, #fff4e7);
+}
+
+.BackgroundDark(@primary: #175ac0, @background: #121212, @background2: #333333) {
+  #CTZ_DIALOG,
+  #CTZ_EXTRA_OUTPUT_DIALOG {
+    color: #dfdfdf;
+  }
+
+  #CTZ_DIALOG {
+    box-shadow: 2px 2px 4px #4a4848, -2px -2px 4px #4a4848;
+  }
+
+  #CTZ_DIALOG,
+  #CTZ_DIALOG_LEFT,
+  #CTZ_EXTRA_OUTPUT_DIALOG {
+    background: @background;
+  }
+
+  .ctz-black-item,
+  .ctz-blocked-users-tag,
+  .ctz-in-blocked-user-tag,
+  [data-type='chooseBlockedUserTags'] .ctz-choose-blocked-user-tags > span[data-choose='true'] {
+    background: @background2;
+  }
+
+  // 左侧底部版本号在深色底上的可读性
+  #CTZ_DIALOG_LEFT > .ctz-version {
+    color: #b0adab;
+  }
+
+  #CTZ_DIALOG_RIGHT,
+  #CTZ_DIALOG_RIGHT_ANCHOR,
+  #CTZ_HIDDEN .ctz-title,
+  #CTZ_FILTER .ctz-title {
+    background: @background2;
+  }
+
+  .ctz-form-box {
+    background: darken(@background2, 3%);
+  }
+
+  #CTZ_PAGE_THEME_MODE .ctz-background-item input:checked + div + div + div,
+  #CTZ_PANEL_THEME_RADIO .ctz-background-item input:checked + div + div + div,
+  #CTZ_PANEL_THEME_LIGHT .ctz-background-item input:checked + div + div + div,
+  #CTZ_PANEL_THEME_DARK .ctz-background-item input:checked + div + div + div {
+    color: #b8b7b7;
+  }
+
+  #CTZ_PAGE_THEME_MODE .ctz-background-item-name,
+  #CTZ_PAGE_THEME_LIGHT .ctz-background-item-name,
+  #CTZ_PAGE_THEME_DARK .ctz-background-item-name,
+  #CTZ_PANEL_THEME_RADIO .ctz-background-item-name,
+  #CTZ_PANEL_THEME_LIGHT .ctz-background-item-name,
+  #CTZ_PANEL_THEME_DARK .ctz-background-item-name {
+    color: #989796;
+  }
+
+  .ctz-switch {
+    background: lighten(@background2, 8%);
+  }
+
+  #CTZ_DIALOG_MENU > div.target,
+  .ctz-switch:checked {
+    background: @primary;
+  }
+
+  #CTZ_PAGE_THEME_MODE .ctz-background-item input:checked + div + div,
+  #CTZ_PANEL_THEME_RADIO .ctz-background-item input:checked + div + div,
+  #CTZ_PANEL_THEME_LIGHT .ctz-background-item input:checked + div + div,
+  #CTZ_PANEL_THEME_DARK .ctz-background-item input:checked + div + div,
+  #CTZ_TITLE_ICO label input:checked + img,
+  .ctz-in-blocked-user-tag,
+  [data-type='chooseBlockedUserTags'] .ctz-choose-blocked-user-tags > span[data-choose='true'] {
+    border-color: @primary;
+  }
+
+  #CTZ_DEFAULT_SELF a,
+  .ctz-zhihu-key a,
+  #CTZ_HISTORY_LIST a:hover,
+  #CTZ_HISTORY_VIEW a:hover,
+  .ctz-black-item a:hover,
+  #CTZ_DIALOG_RIGHT_ANCHOR .ctz-right-anchor-item:hover,
+  #CTZ_DIALOG_RIGHT_ANCHOR .ctz-right-anchor-item.target,
+  [data-type='chooseBlockedUserTags'] .ctz-choose-blocked-user-tags > span:hover,
+  [data-type='chooseBlockedUserTags'] .ctz-choose-blocked-user-tags > span[data-choose='true'],
+  .ctz-in-blocked-user-tag {
+    color: @primary!important;
+  }
+
+  #CTZ_DIALOG_RIGHT_ANCHOR .ctz-right-anchor-item.target {
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  #CTZ_DIALOG_RIGHT_ANCHOR .ctz-right-anchor-item.target::after {
+    background: @primary;
+  }
+
+  #CTZ_DIALOG_RIGHT_ANCHOR .ctz-right-anchor-item:focus-visible {
+    outline-color: @primary;
+  }
+
+  .ctz-form-box {
+    border-color: lighten(@background2, 12%);
+  }
+
+  .ctz-form-box .ctz-form-box-item::after,
+  .key-shadow {
+    background: lighten(@background2, 10%);
+  }
+
+  /* 隐藏项说明小字：深色底上用浅灰，保证对比度 */
+  .ctz-hidden-item-desc,
+  .ctz-theme-desc {
+    color: #a8a5a3;
+  }
+
+  #CTZ_DIALOG input[type='range'] {
+    background: lighten(@background2, 8%);
+    box-shadow: inset 1px 1px 2px lighten(@background2, 8%), inset -1px -1px 2px lighten(@background2, 8%);
+    &::before,
+    &::after {
+      background: lighten(@background2, 12%);
+    }
+
+    &::-webkit-slider-thumb {
+      background: lighten(@background2, 25%);
+      border: 1px solid lighten(@background2, 35%);
+      &:active {
+        background: lighten(@background2, 32%);
+      }
+    }
+  }
+
+  #CTZ_DIALOG,
+  #CTZ_EXTRA_OUTPUT_DIALOG {
+    /**
+     * 设置面板内表单控件的深色配色。
+     *
+     * 这里必须由 [theme-dark] 属性驱动、只作用于设置面板自身：
+     * 之前按钮/下拉的深色样式错误地放在 background.ts 的 dark() 页面注入里
+     * （注入到 CTZ_STYLE_BACKGROUND，带 html[data-theme=dark] 前缀且受样式总开关控制）。
+     * 总开关默认关闭时那段注入为空，控件就会退回 button.less / select.less 写死的白底，
+     * 而文字又继承了 #CTZ_DIALOG 的浅色 #dfdfdf，形成白底浅字、对比度极低。
+     *
+     * 用 #CTZ_DIALOG / #CTZ_EXTRA_OUTPUT_DIALOG 的 ID 选择器提高优先级：
+     * 一是盖过 button.less / select.less 的浅色默认值，
+     * 二是盖过 background.ts 里那条 html[data-theme=dark] .ctz-button，
+     * 同时不误伤知乎页面上注入的 .ctz-button（它们不在这两个容器内）。
+     */
+    input[type='text'],
+    input[type='number'],
+    textarea {
+      color: #e6e4e4;
+    }
+
+    .ctz-button {
+      background: lighten(@background2, 8%);
+      border-color: lighten(@background2, 14%);
+      color: #e6e4e4;
+
+      &:hover {
+        background: lighten(@background2, 12%);
+        border-color: lighten(@background2, 18%);
+        color: #fff;
+      }
+
+      &:active {
+        background: darken(@background2, 2%);
+        color: #fff;
+      }
+    }
+
+    // 主按钮保持主题强调色配白字
+    .ctz-button.ctz-button-primary {
+      background: @primary;
+      border-color: @primary;
+      color: #fff;
+    }
+
+    // 红色按钮保留红色描边与文字，底色跟随面板
+    .ctz-button-red {
+      color: @red1 !important;
+      border: 1px solid @red1 !important;
+    }
+
+    // 禁用态：弱化的浅色文字 + 半透明底
+    .ctz-button:disabled {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: lighten(@background2, 12%);
+      color: #7d7a78;
+    }
+
+    // 下拉触发框：文字用浅色，hover 时给深色底替代写死的白色
+    .ctz-select-input {
+      color: #e6e4e4;
+
+      &:hover {
+        background: lighten(@background2, 8%);
+        border-color: lighten(@background2, 14%);
+        color: #fff;
+      }
+    }
+
+    // 下拉选项浮层：深底 + 浅字 + 深色阴影
+    .ctz-option-box {
+      background: lighten(@background2, 4%);
+      border-color: lighten(@background2, 12%);
+      color: #e6e4e4;
+      box-shadow: 2px 2px 6px rgba(0, 0, 0, 0.5), -2px -2px 6px rgba(0, 0, 0, 0.5);
+    }
+
+    // 未选中的单选圆点原本是白底白阴影，深色下改为暗色，避免变成白点
+    .ctz-radio input[type='radio'] + div::before {
+      background: lighten(@background2, 8%);
+      border-color: lighten(@background2, 14%);
+      box-shadow: inset 4px 4px 4px darken(@background2, 8%), inset -4px -4px 4px lighten(@background2, 12%);
+    }
+
+    // 以下标签/条目原本写死白底，深色下统一改为面板色板派生底色浅字
+    // 屏蔽词标签（标题/内容屏蔽词）
+    .ctz-block-words-content > span {
+      background: lighten(@background2, 8%);
+      border-color: lighten(@background2, 14%);
+      color: #e6e4e4;
+
+      &:hover {
+        color: @waring;
+        border-color: @waring;
+      }
+    }
+
+    // 黑名单用户条目
+    .ctz-black-item {
+      background: lighten(@background2, 6%);
+      border-color: lighten(@background2, 14%);
+      color: #e6e4e4;
+
+      .ctz-black-item-more:hover {
+        background: lighten(@background2, 12%);
+      }
+    }
+
+    // 黑名单条目的「设置标签/移动/移除」浮动菜单
+    .ctz-black-item-menu {
+      background: lighten(@background2, 4%);
+      border-color: lighten(@background2, 12%);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+
+      span {
+        color: #e6e4e4;
+      }
+    }
+  }
+}
+
+[theme-dark='0'] {
+  .BackgroundDark(#175ac0, #121212, #333333);
+}
+[theme-dark='1'] {
+  .BackgroundDark(#175ac0, #15202b, #38444d);
+}
+[theme-dark='2'] {
+  .BackgroundDark(#175ac0, #1f1f1f, #303030);
+}
+[theme-dark='3'] {
+  .BackgroundDark(#175ac0, #272822, #383932);
+}
+[theme-dark='4'] {
+  .BackgroundDark(#175ac0, #1c0c59, #191970);
+}
+[theme-dark='5'] {
+  .BackgroundDark(#d32f2f, #570D0D, #8B0000);
+}
+[theme-dark='6'] {
+  .BackgroundDark(#43a047, #093333, #0c403f);
+}
+[theme-dark='7'] {
+  .BackgroundDark(#175ac0, #202123, #000000);
+}

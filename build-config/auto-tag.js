@@ -50,13 +50,13 @@ fs.writeFileSync(pathPackageJson, packageJson.replace(regExpVersion, `$1${nVersi
 echo(`package.json 文件版本号修改完成。\r\n原版本号: ${prevVersion}，新版本号: ${nVersion}`);
 
 /************** 更新日志修改开始 ⬇ **************/
-const strChangelogThis = fs.readFileSync(path.join(__dirname, '../CHANGELOG_THIS.md')).toString();
+const strChangelogThis = fs.readFileSync(path.join(__dirname, '../docs/CHANGELOG_THIS.md')).toString();
 const pathChangelogList = path.join(__dirname, './public/CHANGELOG_LIST.md');
 const strChangelogMenu = fs.readFileSync(path.join(__dirname, './public/CHANGELOG_MENU.md')).toString();
 const strChangelogList = fs.readFileSync(pathChangelogList).toString();
 const nStrChangelogList = `## ${nVersion}` + '\n\n`' + timeFormatter() + '`\n\n' + strChangelogThis + '\n' + strChangelogList;
 const nStrChangelog = strChangelogMenu + '\n' + nStrChangelogList;
-const pathChangelog = path.join(__dirname, '../CHANGELOG.md');
+const pathChangelog = path.join(__dirname, '../docs/CHANGELOG.md');
 fs.writeFileSync(pathChangelogList, nStrChangelogList);
 fs.writeFileSync(pathChangelog, nStrChangelog);
 echo(`CHANGELOG 内容修改完成。`);
@@ -77,7 +77,7 @@ const doExec = async (commit) => {
 };
 
 (async function () {
-  await doExec(os.type() == 'Windows_NT' ? 'yarn build:win' : 'yarn build');
+  await doExec(os.type() == 'Windows_NT' ? 'pnpm build' : 'pnpm build:unix');
   await doExec('git add .');
   await doExec(`git commit -m "docs: v${nVersion}"`);
   await doExec(`git push`);

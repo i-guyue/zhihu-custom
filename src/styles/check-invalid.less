@@ -76,3 +76,23 @@
   opacity: 0.6;
   font-size: 12px;
 }
+
+/** 诊断工具结果区：等宽字体保留缩进，限高滚动，整块可选中复制 */
+#CTZ_DIAGNOSE_RESULT {
+  margin-top: 12px;
+}
+
+.ctz-diagnose-pre {
+  margin: 0;
+  padding: 12px;
+  border-radius: 8px;
+  background: rgba(127, 127, 127, 0.12);
+  border: 1px solid rgba(127, 127, 127, 0.28);
+  font-family: monospace;
+  font-size: 12px;
+  line-height: 1.5;
+  white-space: pre;
+  overflow: auto;
+  max-height: 60vh;
+  user-select: text;
+}

@@ -1,4 +1,6 @@
-import { ETheme, EThemeDark, EThemeLight } from '../components/background';
+import { EThemeMode } from '../components/theme/common';
+import { EPageThemeDark, EPageThemeLight } from '../components/theme/page/page-themes';
+import { EPanelThemeDark, EPanelThemeLight } from '../components/theme/panel/panel-themes';
 import { IConfigBlackList } from '../components/black-list';
 import {
   EAnswerOpen,
@@ -475,12 +477,18 @@ export interface IPfConfig extends IConfigHidden, IConfigFilter, IConfigSuspensi
   zoomListVideoSize?: string;
   /** 唤醒快捷键是否开启 */
   hotKey?: boolean;
-  /** 颜色主题 浅色、深色、自动 */
-  theme?: ETheme;
-  /** 浅色主题选择的样式 */
-  themeLight?: EThemeLight;
-  /** 深色主题选择的样式 */
-  themeDark?: EThemeDark;
+  /** 知乎外观主题（与知乎外观设置一致：浅色 / 深色 / 跟随系统） */
+  zhihuTheme?: EThemeMode;
+  /** 面板主题模式（浅色 / 深色 / 自动；自动跟随知乎当前主题） */
+  panelThemeMode?: EThemeMode;
+  /** 页面浅色配色方案（知乎默认 = 不覆盖变量） */
+  pageThemeLight?: EPageThemeLight;
+  /** 页面深色配色方案（知乎原生 = 不覆盖变量） */
+  pageThemeDark?: EPageThemeDark;
+  /** 面板浅色配色方案（只影响脚本设置面板的强调色） */
+  panelThemeLight?: EPanelThemeLight;
+  /** 面板深色配色方案（只影响脚本设置面板的强调色） */
+  panelThemeDark?: EPanelThemeDark;
   /** 字体颜色 */
   colorText1?: '';
   // /** 回答操作 - 赞同按钮仅显示赞同数 */

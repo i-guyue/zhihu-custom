@@ -2,6 +2,7 @@ import { onExportBlack, onImportBlack, onSyncBlackList, onSyncRemoveBlockedUsers
 import { onChangeMenu, onChangeRightTitleAnchor, onScrollRightTitleAnchor, openChange } from '../components/ctz-dialog';
 import { myCustomStyle } from '../components/custom-style';
 import { fnChanger } from '../components/fn-changer';
+import { renderDiagnose } from '../components/diagnose';
 import { echoHistory } from '../components/history';
 import { buttonConfirmPageTitle, buttonResetPageTitle } from '../components/page-title';
 import { myPreview } from '../components/preview';
@@ -13,9 +14,14 @@ import { CLASS_INPUT_CHANGE, CLASS_INPUT_CLICK } from '../misc';
 import { dom, domA, domById, domC, formatTime, inputImportFile, myStorage } from '../tools';
 import { initRootEvent } from './init-top-event-listener';
 
-/** 加载设置弹窗绑定方法 */
+/**
+ * 给设置面板绑定所有事件。用"事件委托"：不在每个控件上单独绑，
+ * 而是在面板根节点上统一监听 click / change，再根据目标元素的 class/name 分派。
+ * 好处：面板内容是动态渲染的，委托不用在每次渲染后重新绑定。
+ */
 export const initOperate = () => {
   const nodeContent = domById('CTZ_DIALOG')!;
+  // click 处理：按钮、点击型开关、分组开关、重置按钮
   nodeContent.onclick = (e) => {
     const target = e.target as HTMLInputElement;
     // 隐藏模块分组一键开关带 ctz-i 类，会命中下面的 CLASS_INPUT_CLICK 分支，
@@ -38,12 +44,14 @@ export const initOperate = () => {
       return;
     }
 
+    // 普通按钮：按 name 查 myButtonOperation 表执行对应操作（导出/重置/同步黑名单等）
     if (target.classList.contains('ctz-button')) {
       myButtonOperation[target.name] && myButtonOperation[target.name]();
       return;
     }
   };
 
+  // change 处理：滑块、下拉、输入框等"值改变"型控件，统一交给 fnChanger
   nodeContent.onchange = (e) => {
     const target = e.target as HTMLInputElement;
     if (target.classList.contains(CLASS_INPUT_CHANGE)) {
@@ -81,16 +89,21 @@ export const initOperate = () => {
     const domInput = e.target as HTMLInputElement;
     const value = domInput.value;
     if (value) {
+      // window.open(url)：在新标签页打开网址（类比 Java 里调用浏览器打开链接）
       window.open(`https://www.zhihu.com/search?q=${value}`);
     }
   };
 
   // 配置导入
   inputImportFile(dom('.ctz-input-config-import') as HTMLInputElement, async (oFREvent) => {
+    // FileReader 读文件是异步的，结果在 event.target.result 里（类似 Java NIO 读完拿内容）
     let config = oFREvent.target ? oFREvent.target.result : '';
+    // typeof x === 'string'：判断 x 是不是字符串类型（类比 Java 的 instanceof String）
     if (typeof config === 'string') {
+      // JSON.parse：把配置文件里的 JSON 字符串转成 JS 对象（见 storage.ts 的同名注释）
       const nConfig = JSON.parse(config);
       await myStorage.updateConfig(nConfig);
+      // 300ms 后再刷新，给存储写入留点时间
       setTimeout(() => {
         location.reload();
       }, 300);
@@ -100,8 +113,13 @@ export const initOperate = () => {
   inputImportFile(dom('.ctz-input-import-black') as HTMLInputElement, onImportBlack);
 };
 
-/** 编辑器弹窗按钮点击事件集合 */
+/**
+ * 面板按钮的操作表：按钮的 name 作为 key，值是点击后执行的函数。
+ * 配合上面 onclick 里的 myButtonOperation[target.name]() 实现"数据驱动"的按钮绑定。
+ */
 const myButtonOperation: Record<string, Function> = {
+  // 选择器诊断：扫描关键功能依赖的选择器命中情况，结果展示在面板中供复制
+  runDiagnose: () => renderDiagnose(),
   // 导出配置
   configExport: async () => {
     const config = (await myStorage.get('pfConfig', true)) || '{}';
@@ -118,7 +136,7 @@ const myButtonOperation: Record<string, Function> = {
   configRemove: async () => {
     await myStorage.remove('pfConfig');
   },
-  // 恢复默认配置
+  // 恢复默认配置：会覆盖当前配置，所以先确认，恢复后刷新让所有模块重读配置
   configReset: async function () {
     const isUse = confirm('是否启恢复默认配置？\n该功能会覆盖当前配置，建议先将配置导出保存');
     if (!isUse) return;
@@ -151,7 +169,7 @@ const myButtonOperation: Record<string, Function> = {
     nodeDialog.style.height = isHeight ? '' : '100vh';
     dom(`button[name="dialogBig"]`)!.innerText = isHeight ? '⇵' : '-';
   },
-  // 启用极简模式
+  // 极简模式：用 CONFIG_SIMPLE 覆盖当前配置（只合并不删除），再刷新页面生效
   useSimple: async () => {
     const isUse = confirm('是否启用极简模式？\n该功能会覆盖当前配置，建议先将配置导出保存');
     if (!isUse) return;

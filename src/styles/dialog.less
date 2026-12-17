@@ -103,8 +103,25 @@
   overflow: hidden auto;
   padding: 8px 12px 0;
   @HeightMenuItem: 38px;
-  & > div {
+
+  /* 分组标题：区分「修改知乎页面」与「脚本面板」 */
+  & > .ctz-menu-group {
+    padding: 10px 12px 4px;
+    font-size: 12px;
+    line-height: 16px;
+    color: #999;
+    letter-spacing: 0.5px;
+    user-select: none;
+    cursor: default;
+
+    &:first-child {
+      padding-top: 2px;
+    }
+  }
+
+  & > div[data-href] {
     .Active();
+    position: relative;
     box-sizing: border-box;
     line-height: @HeightMenuItem;
     padding-left: 12px;
@@ -120,6 +137,30 @@
     &.target {
       color: #fff !important;
       background: @blue1;
+    }
+
+    /* 脚本面板项加「面板」小标签，与修改知乎页面的项区分 */
+    &[data-scope='panel'] {
+      padding-right: 46px;
+
+      &::after {
+        content: '面板';
+        position: absolute;
+        right: 8px;
+        top: 50%;
+        transform: translateY(-50%);
+        padding: 0 4px;
+        font-size: 11px;
+        line-height: 16px;
+        border-radius: 4px;
+        color: @blue1;
+        background: @blue01;
+      }
+
+      &.target::after {
+        color: #fff;
+        background: rgba(255, 255, 255, 0.22);
+      }
     }
   }
 }

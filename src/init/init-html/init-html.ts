@@ -1,4 +1,5 @@
-import { createHTMLBackgroundSetting } from '../../components/background';
+import { createHTMLBackgroundSetting } from '../../components/theme/page';
+import { createHTMLPanelThemeSetting } from '../../components/theme/panel';
 import { BLOCKED_USER_COMMON } from '../../components/black-list';
 import { createHTMLRightTitle, initMenu } from '../../components/ctz-dialog';
 import { initFetchInterceptStatus } from '../../components/fetch-intercept-status-change';
@@ -36,6 +37,7 @@ export const initHTML = () => {
   createHTMLTitleICOChange(nDomMain);
   createHTMLSizeSetting(nDomMain);
   createHTMLBackgroundSetting(nDomMain);
+  createHTMLPanelThemeSetting(nDomMain);
   createHTMLHiddenConfig(nDomMain);
   createHTMLMySelect(nDomMain);
   createHTMLRightTitle(nDomMain);

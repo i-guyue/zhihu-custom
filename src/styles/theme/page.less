@@ -1,0 +1,85 @@
+/*
+ * 注入到知乎页面上的脚本按钮（导出回答 / 屏蔽用户 / 获取回答链接等）配色。
+ * 由知乎自身的 html[data-theme] 驱动（浅色为默认，深色用 data-theme=dark 覆盖），
+ * 使用与知乎原生浅/深色一致的同款色板，主按钮用知乎蓝 #0066ff；
+ * 放在脚本自身样式（INNER_CSS，始终注入）里，不依赖「样式修改总开关」——按钮可读性属脚本 UI 职责。
+ * 排除脚本设置面板（#CTZ_DIALOG / #CTZ_EXTRA_OUTPUT_DIALOG）：面板按钮仍由 common.less 的
+ * .BackgroundDark() 按脚本面板主题 html[theme-dark] 控制，两者互不影响。
+ */
+html .ctz-button:not(#CTZ_DIALOG *, #CTZ_EXTRA_OUTPUT_DIALOG *) {
+  background-color: #fff;
+  border-color: #ebebeb;
+  color: #121212;
+
+  &:hover {
+    background: #f6f6f6;
+    border-color: #ebebeb;
+    color: #121212;
+  }
+
+  &:active {
+    background: #ebebeb;
+    color: #121212;
+  }
+
+  &.ctz-button-primary {
+    background: #0066ff;
+    border-color: #0066ff;
+    color: #fff;
+
+    &:hover {
+      background: #1a75ff;
+      border-color: #1a75ff;
+    }
+
+    &:active {
+      background: #0052cc;
+      border-color: #0052cc;
+    }
+  }
+
+  &:disabled {
+    background: rgba(0, 0, 0, 0.04);
+    border-color: #ebebeb;
+    color: #b0b0b0;
+  }
+}
+
+html[data-theme='dark'] .ctz-button:not(#CTZ_DIALOG *, #CTZ_EXTRA_OUTPUT_DIALOG *) {
+  background-color: #1a1a1a;
+  border-color: #3d3d3d;
+  color: #d3d3d3;
+
+  &:hover {
+    background: #2b2b2b;
+    border-color: #3d3d3d;
+    color: #fff;
+  }
+
+  &:active {
+    background: #3d3d3d;
+    color: #fff;
+  }
+
+  &.ctz-button-primary {
+    background: #0066ff;
+    border-color: #0066ff;
+    color: #fff;
+
+    &:hover {
+      background: #1a75ff;
+      border-color: #1a75ff;
+    }
+
+    &:active {
+      background: #0052cc;
+      border-color: #0052cc;
+    }
+  }
+
+  &:disabled {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: #3d3d3d;
+    color: #7d7a78;
+  }
+}

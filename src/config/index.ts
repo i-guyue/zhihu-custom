@@ -1,4 +1,6 @@
-import { ETheme, EThemeDark, EThemeLight } from '../components/background';
+import { EThemeMode } from '../components/theme/common';
+import { EPageThemeDark, EPageThemeLight } from '../components/theme/page/page-themes';
+import { EPanelThemeDark, EPanelThemeLight } from '../components/theme/panel/panel-themes';
 import {
   EAnswerOpen,
   EHomeContentOpen,
@@ -234,9 +236,12 @@ export const CONFIG_DEFAULT: IPfConfig = {
   zoomListVideoType: EZoomListVideoType.默认尺寸,
   zoomListVideoSize: '500',
   hotKey: true,
-  theme: ETheme.自动,
-  themeLight: EThemeLight.默认,
-  themeDark: EThemeDark.深色一,
+  zhihuTheme: EThemeMode.自动,
+  panelThemeMode: EThemeMode.自动,
+  pageThemeLight: EPageThemeLight.知乎默认,
+  pageThemeDark: EPageThemeDark.知乎原生,
+  panelThemeLight: EPanelThemeLight.默认,
+  panelThemeDark: EPanelThemeDark.深色一,
   colorText1: '',
   commitModalSizeSameVersion: true,
   listOutputToQuestion: false,

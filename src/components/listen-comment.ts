@@ -3,12 +3,12 @@ import { store } from '../store';
 import { CTZ_HIDDEN_ITEM_CLASS, dom, domA, domC, domP, fnLog, myStorage } from '../tools';
 import {
   addBlockUser,
+  BLOCKED_USER_LIST_TYPE,
   changeBlockedUsersBox,
   CLASS_BLOCK_USER_BOX,
   CLASS_BTN_ADD_BLOCKED,
   CLASS_BTN_REMOVE_BLOCKED,
   createBlockedUserTagHTML,
-  BLOCKED_USER_LIST_TYPE,
   findBlockedUserWithType,
   IBlockedUser,
   removeBlockUser,
@@ -124,7 +124,7 @@ const replaceBlockedCommentContent = (item: HTMLElement, commentBoxClass: string
 };
 
 /** 处理评论 */
-const formatComments = async (nodeComments?: HTMLElement, commentBoxClass = '.css-jp43l4') => {
+const formatComments = async (nodeComments?: HTMLElement, commentBoxClass = '.css-ivj5f8') => {
   if (!nodeComments) return;
   // 评论加载中
   if (nodeComments.querySelector('.css-1t6pvna') || nodeComments.querySelector('.BounceLoading')) {
@@ -149,9 +149,12 @@ const formatComments = async (nodeComments?: HTMLElement, commentBoxClass = '.cs
 
     if (!item.getAttribute(ATTR_ID) || item.classList.contains(CTZ_HIDDEN_ITEM_CLASS)) continue;
 
-    // 评论用户信息容器：知乎改版后 DOM 层级变化，类名链由
-    // .css-14nvvry .css-swj9d4 改为 .css-1bklfe6 .css-z0cc58 .css-swj9d4。
-    // 此处拿不到用户框时会跳过该评论，类名若再次随发版变化需同步更新。
+    // 评论用户信息容器。类名链随知乎改版的变化史（改版时按此对照）：
+    //   最早 .css-14nvvry .css-swj9d4
+    //   → 上次 .css-1bklfe6 .css-z0cc58 .css-swj9d4（外层前缀 commentBoxClass 当时是 .css-jp43l4）
+    //   → 本次 外层前缀改为 .css-ivj5f8；新结构为 评论项 div[data-id] > .css-ivj5f8 > 用户框链。
+    // 拼出的完整选择器 = commentBoxClass + 用户框链，任一段因改版变化都会命中 0 并跳过该评论，
+    // 此时用面板「诊断工具」扫一遍即可看到最新类名，只替换变化的那一段。
     const itemUserBox = item.querySelector(`${commentBoxClass} .css-1bklfe6 .css-z0cc58 .css-swj9d4`) as HTMLElement;
     if (!itemUserBox) continue;
     /** 获取当前评论的用户信息，可能有两条的情况（回复评论） */
